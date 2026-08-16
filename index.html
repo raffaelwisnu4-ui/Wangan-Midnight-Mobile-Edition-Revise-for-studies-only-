@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WANGAN MIDNIGHT: MOBILE EDITION</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="bgm" src="Maximum Tune OST - Rival And Course Select (Maxi1 Version).mp3" loop></audio>
+
+    <div id="game-container">
+        <!-- Vertical Mobile Canvas (9:16) -->
+        <canvas id="gameCanvas" width="480" height="850"></canvas>
+
+        <div id="hud" class="hidden">
+            <div id="hud-top-bar">
+                <div id="hud-score">SCORE: 0</div>
+                <div id="hud-speed">0 KM/H</div>
+            </div>
+            <div id="hud-sub-bar">
+                <div id="hud-distance">DIST: 0.0km</div>
+                <div id="hud-integrity">DMG: ■■■■■</div>
+            </div>
+            <div id="hud-nos-container">
+                <span style="font-size:9px; color:#ff0033; font-weight:bold; letter-spacing:1px;">NITRO BOOST</span>
+                <div id="nos-bar-bg"><div id="nos-bar"></div></div>
+            </div>
+            <div id="hud-messages"></div>
+        </div>
+
+        <!-- Thumb-Friendly Mobile Control Overlay -->
+        <div id="mobile-controls" class="hidden">
+            <div id="steering-controls">
+                <div class="control-btn" id="btn-left">◀</div>
+                <div class="control-btn" id="btn-right">▶</div>
+            </div>
+            <div id="action-controls">
+                <div class="control-btn action" id="btn-brake">BRK</div>
+                <div class="control-btn action nos" id="btn-nos">NOS</div>
+            </div>
+        </div>
+
+        <div id="screen-start" class="screen active">
+            <div class="menu-content">
+                <div class="jdm-stamp">極限速</div>
+                <h1 class="game-title">WANGAN<br><span>MIDNIGHT</span></h1>
+                <p class="game-subtitle">MOBILE JDM EDITION</p>
+                <button class="jdm-btn" onclick="changeState('SELECT')">START ENGINE</button>
+            </div>
+        </div>
+
+        <div id="screen-select" class="screen">
+            <div class="menu-content">
+                <h2>SELECT MACHINE</h2>
+                <div id="faction-tabs">
+                    <button class="faction-tab active" onclick="setContinent('ASIA')">ASIA</button>
+                    <button class="faction-tab" onclick="setContinent('AMERICAS')">US</button>
+                    <button class="faction-tab" onclick="setContinent('EUROPE')">EU</button>
+                </div>
+                <div id="car-carousel-container">
+                    <button class="arrow-btn" onclick="prevCar()">◀</button>
+                    <div id="car-carousel"></div>
+                    <button class="arrow-btn" onclick="nextCar()">▶</button>
+                </div>
+                <div id="car-stats"></div>
+                <button class="jdm-btn" onclick="startGame()">CONFIRM & DRIVE</button>
+                <button class="jdm-btn secondary" onclick="changeState('START')">BACK</button>
+            </div>
+        </div>
+
+        <div id="screen-pause" class="screen">
+            <div class="menu-content">
+                <h2>PAUSED</h2>
+                <button class="jdm-btn" onclick="togglePause()">RESUME</button>
+                <button class="jdm-btn secondary" onclick="changeState('SELECT')">GARAGE</button>
+                <button class="jdm-btn secondary" onclick="changeState('START')">MAIN MENU</button>
+            </div>
+        </div>
+
+        <div id="screen-gameover" class="screen">
+            <div class="menu-content">
+                <h1 style="color:var(--jdm-red); text-shadow:0 0 15px var(--jdm-red);">CRASHED</h1>
+                <p id="go-score">FINAL SCORE: 0</p>
+                <p id="go-distance">DISTANCE: 0.0km</p>
+                <p id="go-highscore" style="color:#ffffff;">ALL-TIME HIGH: 0</p>
+                <button class="jdm-btn" onclick="changeState('SELECT')">TRY AGAIN</button>
+                <button class="jdm-btn secondary" onclick="changeState('START')">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
